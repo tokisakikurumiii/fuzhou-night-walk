@@ -1,0 +1,28 @@
+name: Assemble verified night walk
+on:
+  push:
+    branches: [assemble-night-walk]
+    paths: ['parts/ready']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify archive and publish only the scene files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat parts/chunk-* > "$RUNNER_TEMP/scene.zip"
+          echo "dc24967c1b84ba57e6f0d19324ad3996017e8b7cf74c21ba038ac5ef2b81f451  $RUNNER_TEMP/scene.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/scene.zip" -d "$RUNNER_TEMP"
+          test "$(git rev-parse origin/main)" = "c941d9f91b2e9b65b174808938536c1c2432f26c"
+          git switch -c publish-scene origin/main
+          cp -a "$RUNNER_TEMP/fuzhou-night-walk/." .
+          git add .nojekyll *.png README.md index.html Fuzhou-Nanhou-Street.blend
+          test "$(git write-tree)" = "7c56c2466481b50aa35ca766eb298398659f388d"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish Fuzhou night walk, Blender source and four views"
+          git push origin HEAD:main
