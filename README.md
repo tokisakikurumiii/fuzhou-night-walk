@@ -1,5 +1,7 @@
 # 南后街夜游 · Fuzhou Night Walk
 
+**[在线漫游 · Play in browser](https://tokisakikurumiii.github.io/fuzhou-night-walk/)**　建议使用桌面浏览器，点击画面后按 W 出发。
+
 沿着雨后的石板路，穿过南后街牌坊与两侧木铺，走进福州三坊七巷的白墙窄巷。巷尾右转，再向左走。回到起点转身，可以看到街对面的院落。
 
 ![南后街入口](Gate.png)
