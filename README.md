@@ -6,6 +6,10 @@
 
 ![南后街入口](Gate.png)
 
+## AI 使用声明
+
+本项目使用了 OpenAI 的 **GPT-6** 模型，通过 **Codex** 协作开发。项目作者提供参考照片、确定漫游路线并提出修改意见。Codex 根据这些要求编写了 Blender 场景生成脚本、WebGL 着色器、漫游交互代码和测试脚本，并协助整理文档与发布项目。
+
 ## 开始漫游
 
 下载 [index.html](index.html) 的原始文件，用支持 WebGL 2 和 DecompressionStream 的新版桌面 Chrome 或 Edge 打开。开启图形加速，等待场景加载。所有运行资源都已内嵌，断网也可以使用。
